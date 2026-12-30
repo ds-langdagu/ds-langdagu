@@ -4,6 +4,11 @@
 
 ![GitHub stats](profile/stats.svg)
 
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ds-langdagu/ds-langdagu/main/profile/snake-dark.svg">
+  <img alt="Contribution snake" src="https://raw.githubusercontent.com/ds-langdagu/ds-langdagu/main/profile/snake.svg">
+</picture>
+
 ---
 
 ## Tech Stack
