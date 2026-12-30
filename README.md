@@ -24,4 +24,4 @@
 
 ---
 
-![](https://komarev.com/ghpvc/?username=nowyDEV&style=for-the-badge)
+![](https://komarev.com/ghpvc/?username=ds-langdagu&style=for-the-badge)
