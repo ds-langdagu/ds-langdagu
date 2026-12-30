@@ -1,6 +1,5 @@
-"""Recolour the snake images in Go blue and draw each contribution cell as a flower."""
+"""Recolour the snake images in Go blue and draw each contribution cell as a skull."""
 
-import math
 import re
 import sys
 
@@ -9,17 +8,18 @@ DARK = {"cs": "#e0f7fc", "ce": "#161b22", "c0": "#161b22", "c1": "#0b4a5c", "c2"
 CELL = re.compile(r'<rect class="c (c\w+)" x="([\d.]+)" y="([\d.]+)"([^>]*)/>')
 
 
-def circle(x, y, r):
-    return f"M{x - r:.2f},{y:.2f}a{r},{r} 0 1,0 {2 * r},0a{r},{r} 0 1,0 {-2 * r},0z"
+# Outline with teeth, then two eyes and a nose cut out by the evenodd rule.
+SKULL = (
+    "M-3,5.8V3C-4.8,2.4-5.6,.8-5.6-.8C-5.6-4-3-6,0-6S5.6-4,5.6-.8C5.6,.8,4.8,2.4,3,3V5.8H1.5V4.2H.6V5.8H-.6V4.2H-1.5V5.8Z"
+    "M-4,-.4a1.6,1.6 0 1,0 3.2,0a1.6,1.6 0 1,0-3.2,0ZM.8,-.4a1.6,1.6 0 1,0 3.2,0a1.6,1.6 0 1,0-3.2,0ZM0,1L-.8,2.6H.8Z"
+)
 
 
-def flower(match):
+def skull(match):
     name, x, y, rest = match.groups()
-    cx, cy = float(x) + 6, float(y) + 6
-    angles = (math.radians(-90 + 72 * i) for i in range(5))
-    petals = "".join(circle(cx + 3.3 * math.cos(a), cy + 3.3 * math.sin(a), 2.7) for a in angles)
-    # The empty square stays underneath, so an eaten flower fades into it.
-    return f'<rect class="c" x="{x}" y="{y}"{rest}/><path class="c {name}" style="stroke:none" d="{petals}"/>'
+    place = f"translate({float(x) + 6:g} {float(y) + 6:g})"
+    # The empty square stays underneath, so an eaten skull fades into it.
+    return f'<rect class="c" x="{x}" y="{y}"{rest}/><path class="c {name}" style="stroke:none;fill-rule:evenodd" transform="{place}" d="{SKULL}"/>'
 
 
 for path in sys.argv[1:]:
@@ -27,9 +27,9 @@ for path in sys.argv[1:]:
         svg = f.read()
     for var, colour in (DARK if "dark" in path else LIGHT).items():
         svg = re.sub(rf"--{var}:[^;}}]+", f"--{var}:{colour}", svg)
-    svg, count = CELL.subn(flower, svg)
+    svg, count = CELL.subn(skull, svg)
     if not count:
         sys.exit(f"{path}: no contribution cells found")
     with open(path, "w") as f:
         f.write(svg)
-    print(f"{path}: {count} flowers")
+    print(f"{path}: {count} skulls")
