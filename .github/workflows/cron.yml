@@ -31,6 +31,9 @@ jobs:
             profile/snake.svg
             profile/snake-dark.svg?palette=github-dark
 
+      - name: Plant the snake garden
+        run: python3 .github/scripts/garden_snake.py profile/snake.svg profile/snake-dark.svg
+
       - name: Commit cards
         run: |
           git config user.name "github-actions[bot]"

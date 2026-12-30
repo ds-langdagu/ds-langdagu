@@ -4,10 +4,14 @@
 
 ![GitHub stats](profile/stats.svg)
 
+<img alt="" src="profile/garden.svg" width="100%">
+
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ds-langdagu/ds-langdagu/main/profile/snake-dark.svg">
   <img alt="Contribution snake" src="https://raw.githubusercontent.com/ds-langdagu/ds-langdagu/main/profile/snake.svg">
 </picture>
+
+<img alt="" src="profile/garden.svg" width="100%">
 
 ---
 
